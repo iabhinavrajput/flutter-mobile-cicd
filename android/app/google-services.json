@@ -1,0 +1,91 @@
+{
+  "project_info": {
+    "project_number": "856027467237",
+    "firebase_url": "https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com",
+    "project_id": "learn-flutter-firebase-f262a",
+    "storage_bucket": "learn-flutter-firebase-f262a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:856027467237:android:1c8e255a1c47df8140b30c",
+        "android_client_info": {
+          "package_name": "com.abhi.todos.todo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "856027467237-34sfa1v93kgsthusmtt07eoa26ujep10.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZ2lugspdsu_v87OgEWGB58a8yoZCPQ0U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "856027467237-34sfa1v93kgsthusmtt07eoa26ujep10.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "856027467237-g0d1deqnouounrqnnmequ7ptci2hpt2g.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.crudabhinav.firebae.firebaseCrud"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:856027467237:android:5d2ab11f2ba5bc8340b30c",
+        "android_client_info": {
+          "package_name": "com.crudabhinav.firebae.firebase_crud"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "856027467237-99c6pj7ucb41n3cjivo96vcbgrer0402.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.crudabhinav.firebae.firebase_crud",
+            "certificate_hash": "712292e7e9d1425c961b75108a7b6a648a075371"
+          }
+        },
+        {
+          "client_id": "856027467237-34sfa1v93kgsthusmtt07eoa26ujep10.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDZ2lugspdsu_v87OgEWGB58a8yoZCPQ0U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "856027467237-34sfa1v93kgsthusmtt07eoa26ujep10.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "856027467237-g0d1deqnouounrqnnmequ7ptci2hpt2g.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.crudabhinav.firebae.firebaseCrud"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

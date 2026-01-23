@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>856027467237-qhf1j7kjnpr173fthscnnnpapepnu955.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.856027467237-qhf1j7kjnpr173fthscnnnpapepnu955</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>856027467237-99c6pj7ucb41n3cjivo96vcbgrer0402.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyA9c5nAcjNPbZa9TpCqh6oWgwgobrCpWGQ</string>
+	<key>GCM_SENDER_ID</key>
+	<string>856027467237</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.abhi.todos.todo</string>
+	<key>PROJECT_ID</key>
+	<string>learn-flutter-firebase-f262a</string>
+	<key>STORAGE_BUCKET</key>
+	<string>learn-flutter-firebase-f262a.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:856027467237:ios:96d0836d1b8a41fe40b30c</string>
+	<key>DATABASE_URL</key>
+	<string>https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com</string>
+</dict>
+</plist>

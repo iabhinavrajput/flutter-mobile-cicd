@@ -80,7 +80,7 @@ class ProfileController extends GetxController {
     } catch (e) {
       // Controller might not exist, continue with logout
     }
-    
+
     await firebaseAuth.signOut();
     AppUtils.isSuccessSnackbar('Success', 'Logout Success');
     Get.offAllNamed(AppRoutes.login);

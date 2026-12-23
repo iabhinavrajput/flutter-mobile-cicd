@@ -12,9 +12,9 @@ void main() async {
   await Firebase.initializeApp();
 
   final StorageServices storageServices = Get.put(StorageServices());
-  
+
   final themeData = await storageServices.getTheme();
-  
+
   ThemeMode initialThemeMode = ThemeMode.system;
   if (themeData != null) {
     if (themeData == 'light') {
@@ -23,7 +23,7 @@ void main() async {
       initialThemeMode = ThemeMode.dark;
     }
   }
-  
+
   runApp(MyApp(initialThemeMode: initialThemeMode));
 }
 

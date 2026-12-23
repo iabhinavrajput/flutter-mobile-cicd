@@ -2,6 +2,29 @@
 
 A modern Flutter todo application built with GetX state management, MVVM architecture pattern, and Firebase backend.
 
+[![ci](https://github.com/iabhinavrajput/todo_firebase/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/todo_firebase/actions/workflows/ci.yml)
+
+## From a change to an app
+
+Every pull request is checked, and builds a real Android app that can be downloaded from its run:
+
+```mermaid
+flowchart LR
+  C[Change] --> F[Format, analyze] --> T[Tests] --> B[Build APK] --> V[Check version and signature] --> D[Download]
+```
+
+- **Tests** run without Firebase: stand-ins play the server, so also "offline", "wrong password" and "permission denied" are tried every time.
+- **The same versions everywhere:** Flutter is fixed in the workflow, packages by `pubspec.lock`, actions by their commit.
+- **Build number** comes from the run and always grows, as Android accepts no update without a higher one.
+- **Signing key:** only builds of `main` get it, a pull request never does. `scripts/make-signing-key.sh` makes it. Without a key the app gets Android's debug key and is only for trying.
+- `scripts/check-apk.sh` opens the finished app and reads version and signer from it, instead of trusting the settings.
+
+Still to come: each version from `main` to testers through Firebase App Distribution.
+
+```bash
+flutter analyze && flutter test
+```
+
 ## Features
 
 - ✅ **GetX State Management** - Reactive state management with GetX

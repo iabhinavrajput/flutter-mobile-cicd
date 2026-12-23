@@ -46,7 +46,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '856027467237',
     projectId: 'learn-flutter-firebase-f262a',
     authDomain: 'learn-flutter-firebase-f262a.firebaseapp.com',
-    databaseURL: 'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
+    databaseURL:
+        'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
     storageBucket: 'learn-flutter-firebase-f262a.firebasestorage.app',
     measurementId: 'G-CDN01F0GGF',
   );
@@ -56,7 +57,8 @@ class DefaultFirebaseOptions {
     appId: '1:856027467237:android:1c8e255a1c47df8140b30c',
     messagingSenderId: '856027467237',
     projectId: 'learn-flutter-firebase-f262a',
-    databaseURL: 'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
+    databaseURL:
+        'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
     storageBucket: 'learn-flutter-firebase-f262a.firebasestorage.app',
   );
 
@@ -65,10 +67,13 @@ class DefaultFirebaseOptions {
     appId: '1:856027467237:ios:96d0836d1b8a41fe40b30c',
     messagingSenderId: '856027467237',
     projectId: 'learn-flutter-firebase-f262a',
-    databaseURL: 'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
+    databaseURL:
+        'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
     storageBucket: 'learn-flutter-firebase-f262a.firebasestorage.app',
-    androidClientId: '856027467237-99c6pj7ucb41n3cjivo96vcbgrer0402.apps.googleusercontent.com',
-    iosClientId: '856027467237-qhf1j7kjnpr173fthscnnnpapepnu955.apps.googleusercontent.com',
+    androidClientId:
+        '856027467237-99c6pj7ucb41n3cjivo96vcbgrer0402.apps.googleusercontent.com',
+    iosClientId:
+        '856027467237-qhf1j7kjnpr173fthscnnnpapepnu955.apps.googleusercontent.com',
     iosBundleId: 'com.abhi.todos.todo',
   );
 
@@ -77,10 +82,13 @@ class DefaultFirebaseOptions {
     appId: '1:856027467237:ios:96d0836d1b8a41fe40b30c',
     messagingSenderId: '856027467237',
     projectId: 'learn-flutter-firebase-f262a',
-    databaseURL: 'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
+    databaseURL:
+        'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
     storageBucket: 'learn-flutter-firebase-f262a.firebasestorage.app',
-    androidClientId: '856027467237-99c6pj7ucb41n3cjivo96vcbgrer0402.apps.googleusercontent.com',
-    iosClientId: '856027467237-qhf1j7kjnpr173fthscnnnpapepnu955.apps.googleusercontent.com',
+    androidClientId:
+        '856027467237-99c6pj7ucb41n3cjivo96vcbgrer0402.apps.googleusercontent.com',
+    iosClientId:
+        '856027467237-qhf1j7kjnpr173fthscnnnpapepnu955.apps.googleusercontent.com',
     iosBundleId: 'com.abhi.todos.todo',
   );
 
@@ -90,9 +98,9 @@ class DefaultFirebaseOptions {
     messagingSenderId: '856027467237',
     projectId: 'learn-flutter-firebase-f262a',
     authDomain: 'learn-flutter-firebase-f262a.firebaseapp.com',
-    databaseURL: 'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
+    databaseURL:
+        'https://learn-flutter-firebase-f262a-default-rtdb.firebaseio.com',
     storageBucket: 'learn-flutter-firebase-f262a.firebasestorage.app',
     measurementId: 'G-M4YR6M5KRQ',
   );
-
 }

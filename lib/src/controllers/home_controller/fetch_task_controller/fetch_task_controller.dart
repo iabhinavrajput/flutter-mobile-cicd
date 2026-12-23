@@ -1,13 +1,19 @@
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:todo/src/resources/app_utils/app_utils.dart';
 
 class FetchTaskController extends GetxController {
   RxList<Map<String, dynamic>> items = <Map<String, dynamic>>[].obs;
 
-  final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+  // Tests pass their own; the app uses the real one.
+  FetchTaskController({FirebaseAuth? auth, FirebaseDatabase? database})
+    : firebaseAuth = auth ?? FirebaseAuth.instance,
+      _database = database ?? FirebaseDatabase.instance;
+  final FirebaseAuth firebaseAuth;
+  final FirebaseDatabase _database;
   DatabaseReference? _taskRef;
   StreamSubscription<DatabaseEvent>? _streamSubscription;
 
@@ -24,7 +30,7 @@ class FetchTaskController extends GetxController {
       return;
     }
 
-    _taskRef = FirebaseDatabase.instance.ref('users/$uid/tasks');
+    _taskRef = _database.ref('users/$uid/tasks');
 
     _streamSubscription = _taskRef!.onValue.listen(
       (event) {
@@ -43,7 +49,7 @@ class FetchTaskController extends GetxController {
       },
       onError: (error) {
         // Handle permission denied and other errors gracefully
-        print('Firebase listener error: $error');
+        debugPrint('Firebase listener error: $error');
         items.clear();
       },
     );

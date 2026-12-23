@@ -51,10 +51,14 @@ class ProfileView extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer.withOpacity(0.05),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primaryContainer.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
-                      color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.outline.withValues(alpha: 0.1),
                     ),
                   ),
                   child: Column(
@@ -69,7 +73,9 @@ class ProfileView extends StatelessWidget {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.primary.withValues(alpha: 0.2),
                                 blurRadius: 20,
                                 offset: const Offset(0, 8),
                               ),
@@ -77,11 +83,15 @@ class ProfileView extends StatelessWidget {
                           ),
                           child: CircleAvatar(
                             radius: 60,
-                            backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                            backgroundColor: Theme.of(
+                              context,
+                            ).colorScheme.primaryContainer,
                             child: Stack(
                               alignment: Alignment.center,
                               children: [
-                                if (profileController.profileImageUrl.isNotEmpty)
+                                if (profileController
+                                    .profileImageUrl
+                                    .isNotEmpty)
                                   ClipOval(
                                     child: Image.network(
                                       profileController.profileImageUrl.value,
@@ -93,7 +103,9 @@ class ProfileView extends StatelessWidget {
                                         return Icon(
                                           Icons.person,
                                           size: 60,
-                                          color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onPrimaryContainer,
                                         );
                                       },
                                     ),
@@ -102,7 +114,9 @@ class ProfileView extends StatelessWidget {
                                   Icon(
                                     Icons.person,
                                     size: 60,
-                                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onPrimaryContainer,
                                   ),
 
                                 if (profileController.isUploading.value)
@@ -110,12 +124,16 @@ class ProfileView extends StatelessWidget {
                                     width: 120,
                                     height: 120,
                                     decoration: BoxDecoration(
-                                      color: Theme.of(context).shadowColor.withOpacity(0.6),
+                                      color: Theme.of(
+                                        context,
+                                      ).shadowColor.withValues(alpha: 0.6),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Center(
                                       child: CircularProgressIndicator(
-                                        color: Theme.of(context).colorScheme.primary,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.primary,
                                       ),
                                     ),
                                   ),
@@ -128,11 +146,14 @@ class ProfileView extends StatelessWidget {
                                     child: Container(
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
-                                        color: Theme.of(context).colorScheme.primary,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.primary,
                                         shape: BoxShape.circle,
                                         boxShadow: [
                                           BoxShadow(
-                                            color: Theme.of(context).shadowColor.withOpacity(0.3),
+                                            color: Theme.of(context).shadowColor
+                                                .withValues(alpha: 0.3),
                                             blurRadius: 8,
                                             offset: const Offset(0, 2),
                                           ),
@@ -141,7 +162,9 @@ class ProfileView extends StatelessWidget {
                                       child: Icon(
                                         Icons.camera_alt,
                                         size: 20,
-                                        color: Theme.of(context).colorScheme.onPrimary,
+                                        color: Theme.of(
+                                          context,
+                                        ).colorScheme.onPrimary,
                                       ),
                                     ),
                                   ),
@@ -156,16 +179,19 @@ class ProfileView extends StatelessWidget {
                       // User Info
                       Text(
                         profileController.name.value,
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.onSurface,
-                        ),
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         profileController.email.value,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.7),
                         ),
                       ),
                     ],
@@ -178,10 +204,14 @@ class ProfileView extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primaryContainer.withOpacity(0.05),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.primaryContainer.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.outline.withValues(alpha: 0.1),
                     ),
                   ),
                   child: Row(
@@ -215,7 +245,9 @@ class ProfileView extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
-                                  color: Theme.of(context).colorScheme.onSurface,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurface,
                                 ),
                               ),
                             ),
@@ -224,7 +256,9 @@ class ProfileView extends StatelessWidget {
                               'Switch between light and dark themes',
                               style: TextStyle(
                                 fontSize: 14,
-                                color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurface.withValues(alpha: 0.6),
                               ),
                             ),
                           ],
@@ -234,10 +268,18 @@ class ProfileView extends StatelessWidget {
                         () => Switch(
                           value: themeController.isDarkMode.value,
                           onChanged: (_) => themeController.toggleTheme(),
-                          activeColor: Theme.of(context).colorScheme.primary,
-                          inactiveThumbColor: Theme.of(context).colorScheme.outline,
-                          activeTrackColor: Theme.of(context).colorScheme.primaryContainer,
-                          inactiveTrackColor: Theme.of(context).colorScheme.surfaceVariant,
+                          activeThumbColor: Theme.of(
+                            context,
+                          ).colorScheme.primary,
+                          inactiveThumbColor: Theme.of(
+                            context,
+                          ).colorScheme.outline,
+                          activeTrackColor: Theme.of(
+                            context,
+                          ).colorScheme.primaryContainer,
+                          inactiveTrackColor: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHighest,
                         ),
                       ),
                     ],
@@ -253,7 +295,9 @@ class ProfileView extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: profileController.signout,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.errorContainer,
+                      backgroundColor: Theme.of(
+                        context,
+                      ).colorScheme.errorContainer,
                       foregroundColor: Theme.of(context).colorScheme.error,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(

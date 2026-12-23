@@ -116,9 +116,10 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                                   : 'Hello!',
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurface.withOpacity(0.6),
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurface
+                                        .withValues(alpha: 0.6),
                                     fontWeight: FontWeight.w400,
                                   ),
                             ),
@@ -157,7 +158,7 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                           BoxShadow(
                             color: Theme.of(
                               context,
-                            ).shadowColor.withOpacity(0.08),
+                            ).shadowColor.withValues(alpha: 0.08),
                             blurRadius: 8,
                             offset: const Offset(0, 2),
                           ),
@@ -189,17 +190,19 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                           Container(
                             padding: const EdgeInsets.all(32),
                             decoration: BoxDecoration(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.surfaceVariant.withOpacity(0.3),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .surfaceContainerHighest
+                                  .withValues(alpha: 0.3),
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
                               Icons.task_alt_outlined,
                               size: 64,
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant.withOpacity(0.5),
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant
+                                  .withValues(alpha: 0.5),
                             ),
                           ),
                           const SizedBox(height: 24),
@@ -208,9 +211,8 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                             style: Theme.of(context).textTheme.headlineSmall
                                 ?.copyWith(
                                   fontWeight: FontWeight.w600,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurface.withOpacity(0.8),
+                                  color: Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.8),
                                 ),
                           ),
                           const SizedBox(height: 8),
@@ -218,9 +220,8 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                             'Tap the + button to add your first task',
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurface.withOpacity(0.6),
+                                  color: Theme.of(context).colorScheme.onSurface
+                                      .withValues(alpha: 0.6),
                                 ),
                             textAlign: TextAlign.center,
                           ),
@@ -238,20 +239,19 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 16),
                         decoration: BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.primaryContainer.withOpacity(0.05),
+                          color: Theme.of(context).colorScheme.primaryContainer
+                              .withValues(alpha: 0.05),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
                             color: Theme.of(
                               context,
-                            ).colorScheme.outline.withOpacity(0.1),
+                            ).colorScheme.outline.withValues(alpha: 0.1),
                           ),
                           boxShadow: [
                             BoxShadow(
                               color: Theme.of(
                                 context,
-                              ).shadowColor.withOpacity(0.04),
+                              ).shadowColor.withValues(alpha: 0.04),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
@@ -291,7 +291,7 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                                           : Theme.of(context)
                                                 .colorScheme
                                                 .outline
-                                                .withOpacity(0.3),
+                                                .withValues(alpha: 0.3),
                                       width: 2,
                                     ),
                                     borderRadius: BorderRadius.circular(6),
@@ -323,7 +323,7 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                                             ? Theme.of(context)
                                                   .colorScheme
                                                   .onSurface
-                                                  .withOpacity(0.4)
+                                                  .withValues(alpha: 0.4)
                                             : Theme.of(
                                                 context,
                                               ).colorScheme.onSurface,
@@ -340,11 +340,11 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                                               ? Theme.of(context)
                                                     .colorScheme
                                                     .onSurface
-                                                    .withOpacity(0.4)
+                                                    .withValues(alpha: 0.4)
                                               : Theme.of(context)
                                                     .colorScheme
                                                     .onSurface
-                                                    .withOpacity(0.7),
+                                                    .withValues(alpha: 0.7),
                                           decoration: isCompleted
                                               ? TextDecoration.lineThrough
                                               : TextDecoration.none,
@@ -361,10 +361,10 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                                         color: isCompleted
                                             ? const Color(
                                                 0xFF4CAF50,
-                                              ).withOpacity(0.1)
+                                              ).withValues(alpha: 0.1)
                                             : const Color(
                                                 0xFFFFA726,
-                                              ).withOpacity(0.1),
+                                              ).withValues(alpha: 0.1),
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Text(
@@ -403,7 +403,7 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
                                     color: Theme.of(context)
                                         .colorScheme
                                         .errorContainer
-                                        .withOpacity(0.2),
+                                        .withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Icon(
@@ -430,7 +430,9 @@ class _HomeViewState extends State<HomeView> with TickerProviderStateMixin {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.3),
               blurRadius: 12,
               offset: const Offset(0, 6),
             ),

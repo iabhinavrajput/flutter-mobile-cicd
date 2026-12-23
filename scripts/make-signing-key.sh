@@ -6,7 +6,7 @@
 # users would have to delete the app and install it anew.
 set -euo pipefail
 DIR=~/.android-signing/todo
-SECRETS=https://github.com/iabhinavrajput/todo_firebase/settings/secrets/actions/new
+SECRETS=https://github.com/iabhinavrajput/flutter-mobile-cicd/settings/secrets/actions/new
 
 KEYTOOL=$(command -v keytool || true)
 if ! "${KEYTOOL:-false}" -help >/dev/null 2>&1; then # a Mac has a keytool that only asks for Java

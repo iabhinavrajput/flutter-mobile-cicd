@@ -2,15 +2,17 @@
 
 A modern Flutter todo application built with GetX state management, MVVM architecture pattern, and Firebase backend.
 
-[![ci](https://github.com/iabhinavrajput/todo_firebase/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/todo_firebase/actions/workflows/ci.yml)
+[![ci](https://github.com/iabhinavrajput/flutter-mobile-cicd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/flutter-mobile-cicd/actions/workflows/ci.yml)
 
 ## From a change to an app
 
-Every pull request is checked, and builds a real Android app that can be downloaded from its run:
+Every pull request is checked and builds a real Android app. What is merged to `main` goes to the testers:
 
 ```mermaid
 flowchart LR
-  C[Change] --> F[Format, analyze] --> T[Tests] --> B[Build APK] --> V[Check version and signature] --> D[Download]
+  C[Change] --> F[Format, analyze] --> T[Tests] --> B[Build APK] --> V[Check version and signature]
+  V -->|pull request| D[Download from the run]
+  V -->|main| A[Testers get it through Firebase]
 ```
 
 - **Tests** run without Firebase: stand-ins play the server, so also "offline", "wrong password" and "permission denied" are tried every time.
@@ -18,8 +20,7 @@ flowchart LR
 - **Build number** comes from the run and always grows, as Android accepts no update without a higher one.
 - **Signing key:** only builds of `main` get it, a pull request never does. `scripts/make-signing-key.sh` makes it. Without a key the app gets Android's debug key and is only for trying.
 - `scripts/check-apk.sh` opens the finished app and reads version and signer from it, instead of trusting the settings.
-
-Still to come: each version from `main` to testers through Firebase App Distribution.
+- **No stored key for Google:** GitHub proves which repository and branch a run belongs to, and gets a pass for ten minutes. `scripts/setup-distribution.sh` sets this up, only for `main` and only for sending apps to testers.
 
 ```bash
 flutter analyze && flutter test

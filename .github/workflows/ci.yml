@@ -36,6 +36,8 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -53,6 +55,7 @@ jobs:
 
       # The key signs only what is on main. A pull request never sees it.
       - name: Get the signing key
+        id: key
         if: github.ref == 'refs/heads/main'
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -64,6 +67,7 @@ jobs:
           fi
           printf %s "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "ANDROID_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo signed=true >> "$GITHUB_OUTPUT"
 
       # Android accepts an update only with a higher build number, and this one always grows.
       - name: Build
@@ -84,3 +88,33 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
+  # Its own job: the packages that take part in the build never get near the pass for Firebase.
+  testers:
+    needs: android
+    if: github.ref == 'refs/heads/main' && needs.android.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # proves to Google which repository and branch this is
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: todo-${{ github.run_number }}
+          path: apk
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        id: google
+        with: # made by scripts/setup-distribution.sh; none of this is secret
+          workload_identity_provider: projects/856027467237/locations/global/workloadIdentityPools/github/providers/todo
+          service_account: github-release@learn-flutter-firebase-f262a.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 600s
+          create_credentials_file: false
+      - name: Send the app to the testers
+        env:
+          ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
+        run: scripts/distribute.sh apk/app-release.apk "$(git log -1 --format='%s%n%n%b')"

@@ -9,8 +9,12 @@ class SignupController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isPasswordVisible = false.obs;
   RxBool isConfirmPasswordVisible = false.obs;
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  final firebaseDatabase = FirebaseDatabase.instance.ref();
+  // Tests pass their own; the app uses the real one.
+  SignupController({FirebaseAuth? auth, FirebaseDatabase? database})
+    : _auth = auth ?? FirebaseAuth.instance,
+      firebaseDatabase = (database ?? FirebaseDatabase.instance).ref();
+  final FirebaseAuth _auth;
+  final DatabaseReference firebaseDatabase;
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -47,19 +51,17 @@ class SignupController extends GetxController {
 
       final uid = response.user?.uid;
       await firebaseDatabase.child('users/$uid').set({
-        'uid': uid,  
+        'uid': uid,
         'name': nameController.value.text.trim(),
         'email': emailController.value.text.trim(),
         'createdAt': DateTime.now().millisecondsSinceEpoch,
       });
 
-      if (!response.isNull) {
-        AppUtils.isSuccessSnackbar(
-          'Success',
-          "Welcome ${nameController.text.trim()}",
-        );
-        Get.offAllNamed(AppRoutes.home);
-      }
+      AppUtils.isSuccessSnackbar(
+        'Success',
+        "Welcome ${nameController.text.trim()}",
+      );
+      Get.offAllNamed(AppRoutes.home);
     } catch (e) {
       if (e is FirebaseAuthException) {
         AppUtils.isErrorSnackbar('Login Failed', e.message.toString());

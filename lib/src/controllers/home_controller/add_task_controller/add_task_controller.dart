@@ -10,7 +10,12 @@ class AddTaskController extends GetxController {
   final TextEditingController taskController = TextEditingController();
   final TextEditingController descController = TextEditingController();
 
-  final FirebaseAuth firebaseAuth = FirebaseAuth.instance;
+  // Tests pass their own; the app uses the real one.
+  AddTaskController({FirebaseAuth? auth, FirebaseDatabase? database})
+    : firebaseAuth = auth ?? FirebaseAuth.instance,
+      _database = database ?? FirebaseDatabase.instance;
+  final FirebaseAuth firebaseAuth;
+  final FirebaseDatabase _database;
 
   Future<bool> addTask() async {
     if (taskController.text.trim().isEmpty) {
@@ -28,9 +33,7 @@ class AddTaskController extends GetxController {
         return false;
       }
 
-      final DatabaseReference ref = FirebaseDatabase.instance.ref(
-        'users/$uid/tasks',
-      );
+      final DatabaseReference ref = _database.ref('users/$uid/tasks');
 
       final String id = DateTime.now().millisecondsSinceEpoch.toString();
 

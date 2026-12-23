@@ -1,12 +1,8 @@
-# Flutter Todo App with GetX MVVM & Firebase
-
-A modern Flutter todo application built with GetX state management, MVVM architecture pattern, and Firebase backend.
+# Flutter mobile CI/CD
 
 [![ci](https://github.com/iabhinavrajput/flutter-mobile-cicd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iabhinavrajput/flutter-mobile-cicd/actions/workflows/ci.yml)
 
-## From a change to an app
-
-Every pull request is checked and builds a real Android app. What is merged to `main` goes to the testers:
+A pipeline that takes a Flutter app from a change to the phones of its testers: checked, tested, signed and sent, without a step by hand. The app is a todo list with Firebase.
 
 ```mermaid
 flowchart LR
@@ -15,282 +11,74 @@ flowchart LR
   V -->|main| A[Testers get it through Firebase]
 ```
 
-- **Tests** run without Firebase: stand-ins play the server, so also "offline", "wrong password" and "permission denied" are tried every time.
-- **The same versions everywhere:** Flutter is fixed in the workflow, packages by `pubspec.lock`, actions by their commit.
-- **Build number** comes from the run and always grows, as Android accepts no update without a higher one.
-- **Signing key:** only builds of `main` get it, a pull request never does. `scripts/make-signing-key.sh` makes it. Without a key the app gets Android's debug key and is only for trying.
-- `scripts/check-apk.sh` opens the finished app and reads version and signer from it, instead of trusting the settings.
-- **No stored key for Google:** GitHub proves which repository and branch a run belongs to, and gets a pass for ten minutes. `scripts/setup-distribution.sh` sets this up, only for `main` and only for sending apps to testers.
+## How it works
+
+| Step | What happens |
+|---|---|
+| **Check** | Format, analyzer (a hint is enough to fail) and tests, on every pull request |
+| **Build** | A release APK. The build number comes from the run and always grows, as Android accepts no update without a higher one |
+| **Sign** | Only builds of `main` get the release key. A pull request never sees it, and gets Android's debug key |
+| **Verify** | `scripts/check-apk.sh` opens the finished app and reads version and signer from it, instead of trusting the settings |
+| **Send** | `scripts/distribute.sh` uploads the app to Firebase App Distribution and gives it to the group `testers` |
+
+**No Google key is stored.** GitHub proves which repository and branch a run belongs to, and Google gives it a pass for ten minutes. The pass is only for `main` of this repository and only for App Distribution. Sending is a job of its own, so the packages used in the build never get near it.
+
+**The same versions everywhere:** Flutter is fixed in the workflow, packages by `pubspec.lock`, actions by their commit.
+
+## Results
+
+| | |
+|---|---|
+| Analyzer findings | 85 before, 0 now |
+| Tests | 13; before there was one, which did not compile |
+| A pull request, from start to finished app | 8 min the first time, 5.5 min with caches |
+
+The tests need no network and no account. Stand-ins play Firebase, so "offline", "wrong password" and "permission denied" are tried every time. One test makes sure that sign-up never saves the password.
+
+## Try it
+
+You need Flutter 3.41.6 and an Android phone or emulator.
 
 ```bash
-flutter analyze && flutter test
-```
-
-## Features
-
-- ✅ **GetX State Management** - Reactive state management with GetX
-- 🏗️ **MVVM Architecture** - Clean separation of concerns
-- 🔥 **Firebase Integration** - Firestore database and Authentication
-- 👤 **Multiple Auth Options** - Email/Password, Anonymous sign-in
-- 📱 **Responsive Design** - Works on all screen sizes
-- 🌙 **Dark/Light Theme** - System theme support
-- 📊 **Progress Tracking** - Visual progress indicators
-- 🔍 **Filter & Search** - Filter by status, search functionality
-- ⚡ **Real-time Updates** - Live synchronization with Firebase
-- 🎨 **Material 3 Design** - Modern UI components
-
-## Architecture
-
-This app follows the **MVVM (Model-View-ViewModel)** pattern with GetX:
-
-```
-lib/
-├── models/           # Data models
-├── repositories/     # Data layer (Firebase operations)
-├── controllers/      # ViewModels (Business logic)
-├── views/           # UI screens
-├── services/        # External services
-└── main.dart        # App entry point
-```
-
-### Key Components
-
-- **Models**: `TodoModel` - Data structure for todos
-- **Repositories**: `TodoRepository`, `AuthRepository` - Data access layer
-- **Controllers**: `TodoController`, `AuthController` - Business logic & state management
-- **Views**: `HomeView`, `AuthView`, `AddTodoView`, `TodoDetailView` - UI screens
-
-## Setup Instructions
-
-### Prerequisites
-
-- Flutter SDK (3.9.2 or higher)
-- Firebase project
-- Android Studio or VS Code
-- Git
-
-### 1. Clone the Repository
-
-```bash
-git clone <your-repo-url>
-cd todo-app
-```
-
-### 2. Install Dependencies
-
-```bash
+git clone https://github.com/iabhinavrajput/flutter-mobile-cicd.git
+cd flutter-mobile-cicd
 flutter pub get
+flutter analyze && flutter test
+flutter run
 ```
 
-### 3. Firebase Setup
+To use your own Firebase project, run `flutterfire configure`, and turn on login with email and password, the Realtime Database and Storage. Every user should reach only their own data. These rules for the Realtime Database do that:
 
-#### Create Firebase Project
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Create a new project
-3. Enable **Firestore Database**
-4. Enable **Authentication** (Email/Password and Anonymous)
-
-#### Configure Firebase using FlutterFire CLI (Recommended)
-
-**Step 1: Install Firebase CLI**
-```bash
-# Install Firebase CLI (if not already installed)
-npm install -g firebase-tools
-
-# Login to Firebase
-firebase login
-```
-
-**Step 2: Install FlutterFire CLI**
-```bash
-dart pub global activate flutterfire_cli
-```
-
-**Step 3: Configure Firebase for your Flutter project**
-```bash
-# Run this in your project root directory
-flutterfire configure
-```
-
-This command will:
-- Generate `lib/firebase_options.dart` with your project configuration
-- Set up Firebase for all platforms (Android, iOS, Web, etc.)
-- Configure the necessary Firebase files automatically
-
-**Alternative Manual Setup:**
-
-**For Android:**
-1. Download `google-services.json` from Firebase Console
-2. Place it in `android/app/`
-
-**For iOS:**
-1. Download `GoogleService-Info.plist` from Firebase Console
-2. Place it in `ios/Runner/`
-
-The Firebase service is already configured to use the generated configuration from FlutterFire CLI.
-
-### 4. Firestore Security Rules
-
-Set up Firestore security rules in Firebase Console:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Users can only access their own todos
-    match /todos/{document} {
-      allow read, write: if request.auth != null 
-        && request.auth.uid == resource.data.userId;
-      allow create: if request.auth != null 
-        && request.auth.uid == request.resource.data.userId;
+```json
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
     }
   }
 }
 ```
 
-### 5. Run the App
+## Set up the pipeline in your own copy
 
-```bash
-flutter run
-```
+1. `scripts/make-signing-key.sh` makes the signing key and helps to put it into GitHub. Keep a copy of the key: without it there are no more updates for installed apps.
+2. In Firebase, open App Distribution and make a group called `testers`.
+3. `scripts/setup-distribution.sh`, run in Google Cloud Shell, lets GitHub send apps without a key.
 
-## Usage
+The scripts and the workflow name this repository and its Firebase project. Put in your own first.
 
-### Authentication
-- **Sign Up**: Create new account with email/password
-- **Sign In**: Login with existing credentials
-- **Guest Mode**: Continue anonymously
-- **Password Reset**: Reset forgotten password
+## The app
 
-### Todo Management
-- **Add Todo**: Create new tasks with title and description
-- **Edit Todo**: Update existing tasks
-- **Toggle Status**: Mark tasks as complete/pending
-- **Delete Todo**: Remove individual tasks
-- **Bulk Delete**: Remove all completed tasks
-
-### Filtering & Organization
-- **All Tasks**: View all todos
-- **Pending**: View incomplete tasks
-- **Completed**: View finished tasks
-- **Progress Tracking**: Visual completion percentage
-
-## Dependencies
-
-```yaml
-dependencies:
-  flutter:
-    sdk: flutter
-  cupertino_icons: ^1.0.8
-  
-  # State Management
-  get: ^4.6.6
-  
-  # Firebase
-  firebase_core: ^3.6.0
-  cloud_firestore: ^5.4.4
-  firebase_auth: ^5.3.1
-  
-  # Additional packages
-  intl: ^0.19.0
-  uuid: ^4.5.1
-```
-
-## File Structure
+Sign up, log in and reset the password; add tasks, tick them off and delete them, live on every device; profile with a photo; light and dark theme; a page for "no internet". Built with GetX, Firebase Authentication, Realtime Database and Storage. The pipeline builds it for Android.
 
 ```
-lib/
-├── controllers/
-│   ├── auth_controller.dart      # Authentication logic
-│   └── todo_controller.dart      # Todo CRUD operations
-├── models/
-│   └── todo_model.dart           # Todo data model
-├── repositories/
-│   ├── auth_repository.dart      # Auth data layer
-│   └── todo_repository.dart      # Todo data layer
-├── services/
-│   └── firebase_service.dart     # Firebase configuration
-├── views/
-│   ├── home_view.dart           # Main todo list screen
-│   ├── auth_view.dart           # Authentication screen
-│   ├── add_todo_view.dart       # Add new todo screen
-│   └── todo_detail_view.dart    # Todo details screen
-└── main.dart                    # App entry point
+lib/src/
+├── bindings/      what each page needs
+├── controllers/   the logic; login, sign-up and tasks can be tested without Firebase
+├── views/         the pages
+├── services/      the saved theme
+└── routes/        the addresses of the pages
 ```
-
-## Key Features Implementation
-
-### GetX State Management
-- Reactive programming with `Obx()` widgets
-- Dependency injection with `Get.put()` and `Get.find()`
-- Navigation with `Get.to()` and `Get.back()`
-- Snackbars with `Get.snackbar()`
-
-### MVVM Pattern
-- **Models**: Pure data classes
-- **Views**: UI components that observe ViewModels
-- **ViewModels (Controllers)**: Business logic and state management
-- **Repositories**: Data access abstraction
-
-### Firebase Integration
-- **Firestore**: Real-time database for todos
-- **Authentication**: User management
-- **Security Rules**: Data protection
-- **Real-time Listeners**: Live updates
-
-## Customization
-
-### Themes
-The app supports both light and dark themes. Customize colors in `main.dart`:
-
-```dart
-colorScheme: ColorScheme.fromSeed(
-  seedColor: Colors.deepPurple, // Change primary color
-  brightness: Brightness.light,
-),
-```
-
-### Add New Features
-1. Create new model in `models/`
-2. Add repository methods in `repositories/`
-3. Extend controllers in `controllers/`
-4. Create UI in `views/`
-
-## Troubleshooting
-
-### Common Issues
-
-**Firebase not initialized:**
-- Ensure `google-services.json` (Android) or `GoogleService-Info.plist` (iOS) is in correct location
-- Verify Firebase configuration in `firebase_service.dart`
-
-**Authentication errors:**
-- Enable Authentication methods in Firebase Console
-- Check Firestore security rules
-
-**Build errors:**
-- Run `flutter clean && flutter pub get`
-- Ensure Flutter SDK version compatibility
-
-## Contributing
-
-1. Fork the repository
-2. Create feature branch (`git checkout -b feature/new-feature`)
-3. Commit changes (`git commit -am 'Add new feature'`)
-4. Push to branch (`git push origin feature/new-feature`)
-5. Create Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For questions or issues:
-- Create an issue on GitHub
-- Check Flutter and Firebase documentation
-- Review GetX documentation
-
----
-
-**Built with ❤️ using Flutter, GetX, and Firebase**

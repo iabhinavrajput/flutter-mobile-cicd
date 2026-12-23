@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore: ['**.md'] # new text is no reason to send testers a new app
 
 permissions:
   contents: read

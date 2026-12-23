@@ -32,6 +32,7 @@ flowchart LR
 | Analyzer findings | 85 before, 0 now |
 | Tests | 13; before there was one, which did not compile |
 | A pull request, from start to finished app | 8 min the first time, 5.5 min with caches |
+| From the merge to the testers | under 7 min |
 
 The tests need no network and no account. Stand-ins play Firebase, so "offline", "wrong password" and "permission denied" are tried every time. One test makes sure that sign-up never saves the password.
 

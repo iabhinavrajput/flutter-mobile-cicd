@@ -24,6 +24,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Wrong inputs, step ids or expressions, and unsafe use of untrusted text. (A file that is not
+      # valid YAML never gets this far: GitHub cannot run it. `actionlint` before pushing catches that.)
+      - name: actionlint
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -color
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version: ${{ env.FLUTTER }}
@@ -48,12 +52,15 @@ jobs:
       # The key signs only what is on main: a pull request never sees it and gets Android's debug key.
       # Android accepts an update only with a higher build number; the run number always grows.
       - id: build
-        uses: iabhinavrajput/flutter-android-release/build@cfc0ebaf62f55d136b2e0dcf67705cba875e857f # main, 2026-12-31
+        uses: iabhinavrajput/flutter-android-release/build@d393ab178ab5953fc8f78c1de04dadab625ec969 # v1.0.0
         with:
           flutter-version: ${{ env.FLUTTER }}
           keystore-base64: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
           keystore-password: ${{ github.ref == 'refs/heads/main' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
           key-alias: release
+          # The release key's certificate (not secret): on main, an APK signed by any other key stops here.
+          expected-certificate-sha256: 96adbc41544dcc7847bdbc73c1483aa5607dd26231027eca2da6c94fd96779b7
+          require-release-key: ${{ github.ref == 'refs/heads/main' }}
 
       - name: Note the certificate
         env:
@@ -91,7 +98,7 @@ jobs:
           token_format: access_token
           access_token_lifetime: 600s
           create_credentials_file: false
-      - uses: iabhinavrajput/flutter-android-release/distribute@cfc0ebaf62f55d136b2e0dcf67705cba875e857f # main, 2026-12-31
+      - uses: iabhinavrajput/flutter-android-release/distribute@d393ab178ab5953fc8f78c1de04dadab625ec969 # v1.0.0
         with:
           apk: apk/app-release.apk
           firebase-app-id: 1:856027467237:android:1c8e255a1c47df8140b30c # public, also in google-services.json

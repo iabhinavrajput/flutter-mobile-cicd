@@ -17,9 +17,11 @@ flowchart LR
 |---|---|
 | **Check** | Format, analyzer (a hint is enough to fail) and tests, on every pull request |
 | **Build** | A release APK. The build number comes from the run and always grows, as Android accepts no update without a higher one |
-| **Sign** | Only builds of `main` get the release key. A pull request never sees it, and gets Android's debug key |
-| **Verify** | `scripts/check-apk.sh` opens the finished app and reads version and signer from it, instead of trusting the settings |
-| **Send** | `scripts/distribute.sh` uploads the app to Firebase App Distribution and gives it to the group `testers` |
+| **Sign** | Only builds of `main` get the release key. A pull request never sees it, and gets Android's debug key. The key is applied with `apksigner` after the build |
+| **Verify** | The finished app is opened, and its version and signer are read from it, instead of trusting the settings |
+| **Send** | The app is uploaded to Firebase App Distribution and given to the group `testers` |
+
+Build, sign, verify and send are done by [flutter-android-release](https://github.com/iabhinavrajput/flutter-android-release), the same steps made into reusable GitHub Actions. This repository is their first user.
 
 **No Google key is stored.** GitHub proves which repository and branch a run belongs to, and Google gives it a pass for ten minutes. The pass is only for `main` of this repository and only for App Distribution. Sending is a job of its own, so the packages used in the build never get near it.
 
